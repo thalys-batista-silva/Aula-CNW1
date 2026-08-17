@@ -1,0 +1,108 @@
+AVALIAÇÃO PRÁTICA – DOCKER CLI 
+Microsserviços com Docker Network e Volumes 
+ORIENTAÇÕES AO ALUNO 
+Você deverá construir uma aplicação composta por dois microsserviços utilizando exclusivamente 
+comandos da CLI do Docker. 
+A aplicação será composta por: 
+USUÁRIO 
+| 
+| HTTP 
+v 
++----------------+ 
+|    WEB APP     | 
+|    Container   | 
++-------+--------+ 
+| 
+| Docker Network 
+| comunicação 
+| 
++-------v--------+ 
+|    
+ MYSQL      | 
+|    Container   | 
++-------+--------+ 
+| 
+| 
+Docker Volume 
+persistente 
+Toda a infraestrutura deverá ser criada utilizando Docker CLI. 
+PARTE A – CONSTRUÇÃO DO AMBIENTE 
+Desafio prático 
+Você deverá construir um sistema simples de Inventário de Equipamentos de Informática. 
+O sistema deverá possuir: 
+Serviço 1 – Aplicação Web 
+Um container responsável por disponibilizar uma página Web. 
+Serviço 2 – Banco de Dados 
+Um container MySQL responsável pelo armazenamento das informações. 
+Persistência 
+O banco deverá utilizar um Docker Volume. 
+Comunicação 
+Os dois containers deverão se comunicar através de uma Docker Network criada pelo próprio aluno. 
+REQUISITOS DO PROJETO 
+1. Docker Network 
+Crie uma rede exclusiva para sua aplicação. 
+A rede deverá ser utilizada pelos dois containers. 
+Registre: 
+• comando utilizado; 
+• nome da rede; 
+• resultado do comando docker network inspect. 
+2. Docker Volume 
+Crie um volume para armazenar os dados do MySQL. 
+Registre: 
+• comando utilizado; 
+• nome do volume; 
+• evidência de que o volume está sendo utilizado pelo container. 
+3. Container MySQL 
+Crie um container MySQL. 
+O container deverá: 
+• possuir nome definido pelo aluno; 
+• utilizar uma imagem MySQL; 
+• estar conectado à Docker Network; 
+• utilizar o Docker Volume; 
+• possuir senha para o usuário root; 
+• criar ou permitir a criação de um banco chamado inventario. 
+4. Container Web 
+Crie um segundo container para disponibilizar a aplicação Web. 
+O container deverá: 
+• possuir nome definido pelo aluno; 
+• disponibilizar uma aplicação Web; 
+• utilizar uma porta do computador para acesso; 
+• estar conectado à mesma Docker Network do MySQL; 
+• conseguir se comunicar com o banco. 
+5. BANCO DE DADOS 
+Crie uma tabela chamada: 
+equipamentos 
+A tabela deverá possuir, no mínimo: 
+• identificador; 
+• nome do equipamento; 
+• tipo; 
+• patrimônio; 
+• responsável. 
+6. FORMULÁRIO WEB 
+A aplicação deverá possuir um formulário semelhante a: 
+======================================== 
+SISTEMA DE INVENTÁRIO 
+======================================== 
+Nome do equipamento: 
+[____________________________] 
+Tipo: 
+[____________________________] 
+Patrimônio: 
+[____________________________] 
+Responsável: 
+[____________________________] 
+[ CADASTRAR ] 
+======================================== 
+Após o envio, os dados deverão ser armazenados no MySQL. 
+EVIDÊNCIAS OBRIGATÓRIAS 
+Ao finalizar a prática, você deverá apresentar evidências de: 
+• Containers em execução; 
+• Docker Network criada; 
+• Containers conectados à rede; 
+• Docker Volume criado; 
+• Volume associado ao MySQL; 
+• Banco de dados criado; 
+• Tabela criada; 
+• Registro inserido pelo formulário; 
+• Consulta dos dados armazenados; 
+• Funcionamento da aplicação Web.
